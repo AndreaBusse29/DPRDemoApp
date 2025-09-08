@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Device Pixel Ratio & Density Descriptors Showcase</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Device Pixel Ratio & Density Descriptors Demo</h1>
+        <p>Interactive showcase for understanding pixel density in web development</p>
+    </header>
+
+    <main>
+        <section id="device-info" class="section">
+            <h2>Your Device Information</h2>
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3>Device Pixel Ratio</h3>
+                    <div id="dpr-value" class="value">-</div>
+                    <div class="description">The ratio of physical pixels to CSS pixels</div>
+                </div>
+                <div class="info-card">
+                    <h3>Screen Resolution</h3>
+                    <div id="screen-resolution" class="value">-</div>
+                    <div class="description">Physical screen dimensions</div>
+                </div>
+                <div class="info-card">
+                    <h3>Viewport Size</h3>
+                    <div id="viewport-size" class="value">-</div>
+                    <div class="description">CSS pixels available for layout</div>
+                </div>
+                <div class="info-card">
+                    <h3>Density Classification</h3>
+                    <div id="density-class" class="value">-</div>
+                    <div class="description">Based on device pixel ratio</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="visual-examples" class="section">
+            <h2>Visual Examples</h2>
+            
+            <div class="example-container">
+                <h3>Image Resolution Comparison</h3>
+                <div class="image-comparison">
+                    <div class="image-example">
+                        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgZmlsbD0iIzMzNzNkYyIvPgogIDx0ZXh0IHg9IjUwIiB5PSI1NSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0id2hpdGUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxMiI+MXg8L3RleHQ+Cjwvc3ZnPg==" alt="1x resolution" class="test-image">
+                        <span class="image-label">1x (Standard)</span>
+                    </div>
+                    <div class="image-example">
+                        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzEwYjk4MSIvPgogIDx0ZXh0IHg9IjEwMCIgeT0iMTEwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSJ3aGl0ZSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjI0Ij4yeDwvdGV4dD4KPC9zdmc+" alt="2x resolution" class="test-image">
+                        <span class="image-label">2x (Retina)</span>
+                    </div>
+                    <div class="image-example">
+                        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjMwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8cmVjdCB3aWR0aD0iMzAwIiBoZWlnaHQ9IjMwMCIgZmlsbD0iI2Y1OWU0ZSIvPgogIDx0ZXh0IHg9IjE1MCIgeT0iMTY1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSJ3aGl0ZSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjM2Ij4zeDwvdGV4dD4KPC9zdmc+" alt="3x resolution" class="test-image">
+                        <span class="image-label">3x (Ultra HD)</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="example-container">
+                <h3>CSS Media Query Examples</h3>
+                <div class="media-query-demo">
+                    <div class="density-box ldpi">LDPI (0.75x)</div>
+                    <div class="density-box mdpi">MDPI (1x)</div>
+                    <div class="density-box hdpi">HDPI (1.5x)</div>
+                    <div class="density-box xhdpi">XHDPI (2x)</div>
+                    <div class="density-box xxhdpi">XXHDPI (3x)</div>
+                    <div class="density-box xxxhdpi">XXXHDPI (4x)</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="interactive-tests" class="section">
+            <h2>Interactive Tests</h2>
+            
+            <div class="test-container">
+                <h3>Pixel Perfect Drawing</h3>
+                <div class="canvas-container">
+                    <canvas id="pixel-canvas" width="300" height="150"></canvas>
+                    <div class="canvas-controls">
+                        <button id="draw-1px">Draw 1px Line</button>
+                        <button id="draw-subpixel">Draw Subpixel Line</button>
+                        <button id="clear-canvas">Clear</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="test-container">
+                <h3>Responsive Image Loading</h3>
+                <div id="responsive-image-container">
+                    <img id="responsive-image" 
+                         srcset="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjEwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjEwMCIgZmlsbD0iIzY0NzQ4YiIvPgogIDx0ZXh0IHg9IjEwMCIgeT0iNTUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IndoaXRlIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTYiPjF4PC90ZXh0Pgo8L3N2Zz4= 1x,
+                                data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzEwYjk4MSIvPgogIDx0ZXh0IHg9IjIwMCIgeT0iMTEwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSJ3aGl0ZSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjMyIj4yeDwvdGV4dD4KPC9zdmc+ 2x,
+                                data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMwMCIgZmlsbD0iI2Y1OWU0ZSIvPgogIDx0ZXh0IHg9IjMwMCIgeT0iMTY1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSJ3aGl0ZSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjQ4Ij4zeDwvdGV4dD4KPC9zdmc+ 3x"
+                         src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjEwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjEwMCIgZmlsbD0iIzY0NzQ4YiIvPgogIDx0ZXh0IHg9IjEwMCIgeT0iNTUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IndoaXRlIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTYiPjF4PC90ZXh0Pgo8L3N2Zz4="
+                         alt="Responsive test image"
+                         width="200" height="100">
+                    <div class="image-info">
+                        <span>Current source: </span><span id="current-src">-</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="code-examples" class="section">
+            <h2>Code Examples</h2>
+            
+            <div class="code-container">
+                <h3>CSS Media Queries for Pixel Density</h3>
+                <pre><code>/* Standard density (1x) */
+@media screen and (-webkit-device-pixel-ratio: 1) {
+    .icon { background-image: url('icon-1x.png'); }
+}
+
+/* High density (2x) - Retina */
+@media screen and (-webkit-device-pixel-ratio: 2),
+       screen and (min-resolution: 192dpi) {
+    .icon { background-image: url('icon-2x.png'); }
+}
+
+/* Ultra high density (3x) */
+@media screen and (-webkit-device-pixel-ratio: 3),
+       screen and (min-resolution: 288dpi) {
+    .icon { background-image: url('icon-3x.png'); }
+}</code></pre>
+            </div>
+
+            <div class="code-container">
+                <h3>JavaScript Device Pixel Ratio Detection</h3>
+                <pre><code>// Get device pixel ratio
+const dpr = window.devicePixelRatio || 1;
+
+// Listen for pixel ratio changes
+window.matchMedia('(-webkit-device-pixel-ratio: 1)').addListener(handleDPRChange);
+window.matchMedia('(-webkit-device-pixel-ratio: 2)').addListener(handleDPRChange);
+
+function handleDPRChange(mql) {
+    if (mql.matches) {
+        console.log('Device pixel ratio changed');
+        updateImages();
+    }
+}</code></pre>
+            </div>
+
+            <div class="code-container">
+                <h3>HTML Responsive Images</h3>
+                <pre><code>&lt;img srcset="image-1x.png 1x,
+             image-2x.png 2x,
+             image-3x.png 3x"
+     src="image-1x.png"
+     alt="Responsive image"&gt;
+
+&lt;picture&gt;
+    &lt;source media="(-webkit-min-device-pixel-ratio: 2)" srcset="hero-2x.jpg"&gt;
+    &lt;img src="hero-1x.jpg" alt="Hero image"&gt;
+&lt;/picture&gt;</code></pre>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Device Pixel Ratio & Density Descriptors Demo - Understanding pixel density in web development</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
